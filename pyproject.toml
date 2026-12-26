@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vet402-crewai"
+version = "0.1.0"
+description = "Checks x402 and MPP sellers against vet402 purchase records before a CrewAI agent pays"
+keywords = ["crewai", "x402", "mpp", "usdc", "payments", "agents"]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10,<3.14"
+authors = [{ name = "vet402" }]
+dependencies = [
+  "crewai>=1.14.1,<2",
+  "pydantic>=2.0.0,<3",
+]
+
+[project.urls]
+Homepage = "https://vet402.com"
+Repository = "https://github.com/vet402/vet402-crewai"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0,<9"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vet402_crewai*"]
+
+[tool.setuptools.package-data]
+"vet402_crewai._guard" = ["bridge_cli.mjs", "package.json", "vendor/guard-core/*.js"]

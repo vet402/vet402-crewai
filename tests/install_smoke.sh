@@ -18,7 +18,7 @@ for needed in "wheel vet402_crewai/_guard/bridge_cli.mjs" "wheel vet402_crewai/_
 done
 if grep -E 'tests/|/cjs/|\.d\.ts$|__pycache__|\.sqlite|\.pem$|\.env$' "$D/files"; then echo "unwanted files"; exit 1; fi
 uv venv -q --python "${PYTHON_VERSION:-3.12}" "$D/venv"
-uv pip install -q --python "$D/venv/bin/python" "$D"/dist/*.whl "${CREWAI_SPEC:-crewai}"
+uv pip install -q --python "$D/venv/bin/python" "$D"/dist/*.whl "${CREWAI_SPEC:-crewai}" "mcp<2"
 unset PYTHONPATH
 cd "$D"
 echo '{ "type": "commonjs" }' > package.json  # what "npm init" writes; the environment sits below it

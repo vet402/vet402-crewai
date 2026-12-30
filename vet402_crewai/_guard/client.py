@@ -11,7 +11,7 @@ from typing import Any
 
 from vet402_crewai._guard import _core
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 USER_AGENT = f"vet402-crewai/{__version__}"
 
 CACHE_S = 300.0

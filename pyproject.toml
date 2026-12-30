@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vet402-crewai"
-version = "0.1.0"
+version = "0.1.1"
 description = "Checks x402 and MPP sellers against vet402 purchase records before a CrewAI agent pays"
 keywords = ["crewai", "x402", "mpp", "usdc", "payments", "agents"]
 readme = "README.md"

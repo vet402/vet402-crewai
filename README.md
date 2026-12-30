@@ -4,11 +4,11 @@ Your CrewAI agent stops before it pays an x402 or MPP seller that vet402 marks B
 
 ## Install
 
+You need Python 3.10 to 3.13, CrewAI 1.14.1 or newer, and [Node.js](https://nodejs.org) 20 or newer on your `PATH`. `enable()` raises an error when Node.js is missing.
+
 ```bash
 pip install git+https://github.com/vet402/vet402-crewai
 ```
-
-You need Python 3.10 to 3.13, CrewAI 1.14.1 or newer, and [Node.js](https://nodejs.org) 20 or newer on your `PATH`. `enable()` raises an error when Node.js is missing.
 
 Installing is not enough. Turn the guard on in the program that runs your crew, before `kickoff()`:
 
@@ -42,7 +42,7 @@ To ask somewhere other than the terminal, pass `enable(can_answer=my_function)`.
 ## What is checked
 
 - `X402Tool` from `crewai-x402`, and `crewai-call402` tools that have a payment signer
-- Payment commands such as `tempo request` or `npx mppx` in the E2B, Daytona and Bedrock shell and Python tools of `crewai-tools`. Inside Python code such as `os.system(...)`, their URL counts as unreadable
+- Payment commands such as `tempo request`, `link-cli mpp pay`, or `npx mppx` in the E2B, Daytona and Bedrock shell and Python tools of `crewai-tools`. Inside Python code such as `os.system(...)`, their URL counts as unreadable
 
 These tools stay guarded when you rename them. Add any other payment tool, MCP tools included, with its name and the argument that holds the URL. The HTTP method comes from the tool's `method` argument, or GET when it has none. The tool's `args_schema` runs again for the check, so its validators must accept the same input repeatedly:
 
@@ -79,5 +79,11 @@ These payments are **not** checked:
 - Script files that pay, code that pays through an x402 library, and `curl` with a payment header.
 
 The check runs before the tool and holds up async crews while it waits. A hook registered after `enable()` can still change the URL.
+
+## Changes (0.1.1)
+
+- Shell guards now spot Stripe Link payment commands such as `link-cli mpp pay` and `link-cli ucp checkout complete`, including common `npx` and `pnpm` forms.
+- Payments inside `package.json` scripts or your own wrapper scripts are still not seen.
+- Bundled `@vet402/guard-core` is updated (see `CORE_VERSION`).
 
 MIT license. Includes `@vet402/guard-core` (see `CORE_VERSION`). Tested with CrewAI 1.14.1 and 1.15.54.

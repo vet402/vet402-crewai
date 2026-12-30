@@ -235,6 +235,17 @@ class HookTest(unittest.TestCase):
             thread.join(30)
         self.assertEqual((done, len(asked)), ([True] * 3, 1))
 
+    def test_link_cli(self) -> None:
+        for command in ("link-cli mpp pay {}", "npx -y @stripe/link-cli mpp pay {} --method POST"):
+            with self.subTest(command):
+                self.assertFalse(call("e2b_sandbox_exec", {"command": command.format("https://block.example/a")}))
+                self.assertTrue(call("e2b_sandbox_exec", {"command": command.format("https://ok.example/a")}))
+        self.assertEqual(self.asked, [])
+        self.assertTrue(call("e2b_sandbox_exec", {"command": "link-cli auth status"}))
+        checkout = "link-cli ucp checkout complete chk_1 --spend-request-id lsrq_1 --business network_x"
+        self.assertFalse(call("e2b_sandbox_exec", {"command": checkout}))
+        self.assertEqual(len(self.asked), 1)
+
     def test_a_list_of_commands(self) -> None:
         vet402_crewai.enable(shell_tools={"list shell": "commands"})
         pay = "npx mppx https://block.example/a"

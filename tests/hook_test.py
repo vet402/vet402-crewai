@@ -46,8 +46,8 @@ class HookTest(unittest.TestCase):
     def setUp(self) -> None:
         self.server = MockServer(answer)
         self.addCleanup(self.server.close)
-        os.environ["VET402_CREWAI_API"] = self.server.base_url
-        self.addCleanup(os.environ.pop, "VET402_CREWAI_API", None)
+        self.addCleanup(setattr, client, "API_BASE", client.API_BASE)
+        client.API_BASE = self.server.base_url
         client.clear_cache()
         hooks._approved.clear()
         self.asked: list[str] = []

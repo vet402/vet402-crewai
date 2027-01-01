@@ -42,7 +42,7 @@ class ToolsTest(unittest.TestCase):
             return {"kind": "json", "status": 402, "body": {}}
 
         server = MockServer(factory)
-        os.environ["VET402_CREWAI_API"] = server.base_url
+        client.API_BASE = server.base_url
         try:
             tool = Vet402FindSellersTool()
             hit = json.loads(tool._run("weather"))

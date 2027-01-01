@@ -42,12 +42,12 @@ class TableTest(unittest.TestCase):
         client.clear_cache()
         os.environ["VET402_CREWAI_TIMEOUT_MS"] = "400"
         self.addCleanup(os.environ.pop, "VET402_CREWAI_TIMEOUT_MS", None)
-        self.addCleanup(os.environ.pop, "VET402_CREWAI_API", None)
+        self.addCleanup(setattr, client, "API_BASE", client.API_BASE)
 
     def serve(self, factory) -> MockServer:
         server = MockServer(factory)
         self.addCleanup(server.close)
-        os.environ["VET402_CREWAI_API"] = server.base_url
+        client.API_BASE = server.base_url
         return server
 
     def test_table(self) -> None:

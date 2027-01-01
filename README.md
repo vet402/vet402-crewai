@@ -68,7 +68,6 @@ A check sends the URL without user name, query or fragment, and the HTTP method.
 | `VET402_CREWAI_API_KEY` | Free key from https://vet402.com/signup, for when the daily limit without a key stops your payments |
 | `VET402_CREWAI_TIMEOUT_MS` | Time per request, 1 to 10000 (default 6000) |
 | `VET402_CREWAI_NODE` | Path to Node.js |
-| `VET402_CREWAI_API` | Another vet402 server |
 
 ## Limits
 
@@ -79,6 +78,12 @@ These payments are **not** checked:
 - Script files that pay, code that pays through an x402 library, and `curl` with a payment header.
 
 The check runs before the tool and holds up async crews while it waits. A hook registered after `enable()` can still change the URL.
+
+`crewai run` loads your project's `.env`, over what you set in the shell. An agent that can write that file can turn this check off, for example with `VET402_CREWAI_NODE`, just as it could by editing your code. Keep both out of its reach.
+
+## Changes (0.1.2)
+
+- The `VET402_CREWAI_API` setting is gone. In 0.1.1, a line in the project's `.env` could send lookups to a server that calls every seller fine.
 
 ## Changes (0.1.1)
 

@@ -47,6 +47,7 @@ from fake_openai import FakeOpenAIServer  # noqa: E402
 from mock_vet402 import MockServer, decision, resource  # noqa: E402
 
 import vet402_crewai  # noqa: E402
+from vet402_crewai._guard import client  # noqa: E402
 
 SELLER = "https://seller.example/api"
 SECRET = SELLER + "?token=secret"
@@ -92,7 +93,7 @@ def tool_call(name: str, arguments: dict) -> dict:
 def run(way: str, kind: str, counter: pathlib.Path) -> tuple[int, int]:
     counter.write_text("", encoding="utf-8")
     vet402 = MockServer(answers(kind))  # a new port, so no answer of the last run is reused
-    os.environ["VET402_CREWAI_API"] = vet402.base_url
+    client.API_BASE = vet402.base_url
     model = FakeOpenAIServer([])
     try:
         extra: dict = {}

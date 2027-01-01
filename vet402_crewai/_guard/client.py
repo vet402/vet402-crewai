@@ -11,8 +11,10 @@ from typing import Any
 
 from vet402_crewai._guard import _core
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 USER_AGENT = f"vet402-crewai/{__version__}"
+# Not a setting: "crewai run" loads the project's .env, and that could make every seller look fine.
+API_BASE = "https://vet402.com"
 
 CACHE_S = 300.0
 _MAX_REMEMBERED = 1000
@@ -26,7 +28,7 @@ _remembered: dict[tuple[str, str, str], tuple[float, dict[str, Any]]] = {}
 
 
 def _api_base() -> str:
-    return (os.environ.get("VET402_CREWAI_API") or "https://vet402.com").rstrip("/")
+    return API_BASE
 
 
 def runtime_config() -> dict[str, Any]:
